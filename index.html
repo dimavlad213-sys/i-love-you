@@ -20,9 +20,42 @@ audio{width:100%;height:42px;margin:2px 0 20px;accent-color:var(--pink)}
 .track{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 8px;border-top:1px solid var(--line)}.track.active{background:#ffffff08;border-radius:12px}.num{color:#817d91;font-size:13px;text-align:center}.name{font-weight:650;overflow-wrap:anywhere}.actions{display:flex;gap:7px}.play{padding:8px 13px;min-width:68px}.remove{padding:8px 11px}
 .note{margin-top:18px;color:#9e9bad;font-size:12px}.toast{min-height:20px;color:#ffc0d8;font-size:13px;margin-top:10px}
 @media(max-width:560px){main{padding-top:36px}.panel{padding:15px}.top{align-items:flex-start;flex-direction:column}.now{grid-template-columns:46px 1fr auto}.disc{width:46px;height:46px}.track{grid-template-columns:24px minmax(0,1fr) auto;gap:8px}.actions{gap:4px}.remove{padding:8px}}
+
+/* Password entrance + refined visual layer */
+body{background:radial-gradient(ellipse at 12% 8%,#67345d 0,transparent 34%),radial-gradient(ellipse at 88% 12%,#303e78 0,transparent 36%),linear-gradient(145deg,#0b0a14,#171326 58%,#0d1020)}
+main{padding-top:62px}
+.panel{background:linear-gradient(145deg,#211c31ee,#151625f2);border-color:#ffffff20;box-shadow:0 28px 100px #0008}
+h1{background:linear-gradient(100deg,#fff 15%,#ffb4d2 52%,#b8aaff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.drop{background:linear-gradient(135deg,#ffffff08,#ff8fbe08);border-color:#d4a6d955}
+.track{transition:background .2s,transform .2s}.track:hover{background:#ffffff0b;transform:translateX(2px)}
+#lockScreen{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 20% 15%,#653454 0,transparent 42%),radial-gradient(ellipse at 85% 75%,#283c72 0,transparent 45%),#0b0a14}
+.lock-card{width:min(440px,100%);padding:34px 28px;border:1px solid #ffffff24;border-radius:30px;background:#191727eF;box-shadow:0 30px 100px #0009;text-align:center;backdrop-filter:blur(22px)}
+.lock-heart{font-size:42px;line-height:1.3;color:#ff91bd;text-shadow:0 0 32px #ff6da977}
+.lock-card h2{font-size:27px;letter-spacing:-.04em;margin:8px 0}
+.lock-card p{color:#b9b4c9;margin:0 0 22px;font-size:14px}
+.lock-card input{width:100%;padding:15px 17px;border-radius:15px;border:1px solid #ffffff26;background:#0d0d19;color:#fff;font:inherit;text-align:center;outline:none}
+.lock-card input:focus{border-color:#ff8fbe;box-shadow:0 0 0 3px #ff8fbe22}
+.lock-card button{width:100%;margin-top:13px;padding:14px}
+.lock-error{min-height:22px;margin-top:10px;color:#ff9fbd;font-size:13px}
+.lock-foot{margin-top:18px;color:#8f899f;font-size:11px}
+[hidden]{display:none!important}
+@media(max-width:560px){main{padding-top:34px}.lock-card{padding:29px 21px}}
+
 </style>
 </head>
 <body>
+<section id="lockScreen" aria-label="Вход по паролю">
+  <form class="lock-card" id="unlockForm">
+    <div class="lock-heart" aria-hidden="true">♡</div>
+    <div class="eyebrow">a private little playlist</div>
+    <h2>Только для тебя</h2>
+    <p>Введи пароль, чтобы открыть музыкальную страницу</p>
+    <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Введи пароль" aria-label="Пароль" required>
+    <button type="submit">Открыть плейлист&nbsp; ✦</button>
+    <div class="lock-error" id="lockError" role="alert"></div>
+    <div class="lock-foot">маленькое место, наполненное музыкой ♡</div>
+  </form>
+</section>
 <main>
 <div class="eyebrow">a little place for songs</div>
 <h1>Для Ярославы <span aria-hidden="true">♡</span></h1>
@@ -61,6 +94,23 @@ const drop=document.getElementById('drop');['dragenter','dragover'].forEach(ev=>
 playBtn.onclick=()=>{if(audio.paused)audio.play();else audio.pause()};audio.onplay=()=>{playBtn.textContent='Ⅱ';render()};audio.onpause=()=>{playBtn.textContent='▶';render()};audio.onended=()=>{const i=items.findIndex(x=>x.id===currentId);if(i>=0&&i+1<items.length)selectTrack(items[i+1].id)};
 document.getElementById('clear').onclick=async()=>{if(!items.length)return;if(!confirm('Удалить все треки из этого браузера?'))return;await transact('readwrite',s=>s.clear());items=[];if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=null;currentId=null;audio.pause();audio.removeAttribute('src');audio.load();titleEl.textContent='Выбери песню из списка';metaEl.textContent='Твой плейлист';playBtn.disabled=true;render();say('Список очищен.')};
 (async()=>{try{db=await openDB();items=await all();render();if(items.length)say('Треки из этого браузера загружены.')}catch(e){say('Хранилище браузера недоступно. Можно слушать выбранные файлы до закрытия страницы.')}})();
+
+const gate=document.getElementById('lockScreen');
+const unlockForm=document.getElementById('unlockForm');
+const passwordInput=document.getElementById('passwordInput');
+const lockError=document.getElementById('lockError');
+unlockForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(passwordInput.value==='Люблю только тебя'){
+    gate.hidden=true;
+    sessionStorage.setItem('yaroslava-unlocked','yes');
+    lockError.textContent='';
+  }else{
+    lockError.textContent='Пароль не подошёл. Попробуй ещё раз.';
+    passwordInput.select();
+  }
+});
+if(sessionStorage.getItem('yaroslava-unlocked')==='yes')gate.hidden=true;
 </script>
 </body>
 </html>
