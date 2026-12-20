@@ -41,6 +41,51 @@ h1{background:linear-gradient(100deg,#fff 15%,#ffb4d2 52%,#b8aaff);-webkit-backg
 [hidden]{display:none!important}
 @media(max-width:560px){main{padding-top:34px}.lock-card{padding:29px 21px}}
 
+
+/* Mobile-first player refresh */
+:root{--pink:#ff79b5;--violet:#a99aff}
+html{background:#0c0b15;overscroll-behavior-y:contain}
+body{min-height:100svh;background:
+ radial-gradient(ellipse at 12% 0%,#63304e 0,transparent 38%),
+ radial-gradient(ellipse at 100% 28%,#26376a 0,transparent 40%),
+ linear-gradient(160deg,#0d0b18,#171327 60%,#0c1020);
+ padding-bottom:env(safe-area-inset-bottom)}
+main{width:min(760px,100% - 28px);padding:28px 0 calc(34px + env(safe-area-inset-bottom))}
+.eyebrow{font-size:10px;letter-spacing:.22em}
+h1{font-size:clamp(38px,11vw,62px);margin:9px 0}
+.sub{font-size:14px;margin-bottom:22px}
+.panel{padding:clamp(16px,4vw,25px);border-radius:27px;background:linear-gradient(150deg,#211b31f5,#151626f5);box-shadow:0 24px 75px #0008}
+.top{margin-bottom:17px;align-items:center}
+.top strong{font-size:18px}
+#addTop{padding:12px 15px;white-space:nowrap;font-size:13px;box-shadow:0 7px 24px #ff6da933}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:166px;padding:22px 15px;margin-bottom:17px;border:1.5px dashed #dba2cb88;border-radius:22px;background:linear-gradient(145deg,#ff8dbb12,#9c8cff12);cursor:pointer;transition:transform .18s,border-color .18s}
+.drop:active{transform:scale(.985)}
+.upload-icon{width:49px;height:49px;border-radius:17px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,#ff82b7,#aa91ff);color:#211426;box-shadow:0 8px 28px #ff7cb744}
+.drop strong{font-size:15px}.drop small{text-align:center;line-height:1.45;max-width:270px}
+.upload-hint{font-size:11px!important;color:#e2b9d0!important;margin-top:2px}
+.now{grid-template-columns:48px minmax(0,1fr) 42px;gap:12px;padding:13px;border-radius:19px;margin-bottom:10px}
+.disc{width:48px;height:48px;animation:spin 9s linear infinite;animation-play-state:paused}
+body.is-playing .disc{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.nowtitle{font-size:14px}.muted{font-size:10px;letter-spacing:.04em}
+#playPause{width:42px;height:42px;padding:0;display:grid;place-items:center;font-size:15px}
+audio{height:40px;margin:2px 0 15px}
+.listhead{margin:14px 2px 7px}.listhead h2{font-size:16px}
+#clear{font-size:11px;padding:8px 11px}
+.track{grid-template-columns:31px minmax(0,1fr) auto;gap:10px;padding:13px 8px;border-radius:15px}
+.track.active{background:linear-gradient(90deg,#ff79b51a,#a99aff12);border:1px solid #ffffff0c}
+.num{font-size:11px}
+.name{font-size:13px;line-height:1.3}
+.actions{gap:6px}
+.play{font-size:11px;padding:9px 12px;min-width:62px}
+.remove{font-size:12px;padding:8px 10px}
+.note{font-size:11px;line-height:1.5;margin:15px 5px 0}
+.count{font-size:11px}
+#lockScreen{padding:18px}
+.lock-card{border-radius:28px;background:linear-gradient(150deg,#241b35f5,#141625f5)}
+@media(min-width:650px){main{padding-top:48px}.drop{min-height:150px}.track{padding:14px 12px}}
+@media(max-width:390px){main{width:calc(100% - 22px)}.top{gap:8px}.top strong{font-size:16px}#addTop{font-size:11px;padding:11px 12px}.track{gap:6px}.actions{gap:4px}.play{min-width:55px;padding:8px 9px}}
+
 </style>
 </head>
 <body>
@@ -61,10 +106,12 @@ h1{background:linear-gradient(100deg,#fff 15%,#ffb4d2 52%,#b8aaff);-webkit-backg
 <h1>Для Ярославы <span aria-hidden="true">♡</span></h1>
 <p class="sub">Музыка, которую хочется сохранить. Добавляй свои аудиофайлы и собирай личный плейлист.</p>
 <section class="panel" aria-label="Музыкальный плеер">
-<div class="top"><div><strong>Твоя коллекция</strong><div class="count" id="count">0 треков</div></div><button id="addTop">＋ Добавить песни</button></div>
+<div class="top"><div><strong>Твоя коллекция</strong><div class="count" id="count">0 треков · сохраняются на устройстве</div></div><button id="addTop">＋ Добавить песни</button></div>
 <label class="drop" id="drop">
-<strong>Перетащи аудиофайлы сюда</strong>
-<small>или нажми, чтобы выбрать MP3, M4A, WAV, OGG и другие аудиофайлы</small>
+<span class="upload-icon" aria-hidden="true">＋</span>
+<strong>Добавить музыку</strong>
+<small>Нажми и выбери песни на телефоне<br>Можно добавить сразу несколько файлов</small>
+<small class="upload-hint">MP3 · M4A · WAV · OGG · FLAC</small>
 <input id="files" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" multiple>
 </label>
 <div class="now"><div class="disc"></div><div><div class="muted">СЕЙЧАС ИГРАЕТ</div><div class="nowtitle" id="nowTitle">Выбери песню из списка</div><div class="muted" id="nowMeta">Твой плейлист</div></div><button class="secondary" id="playPause" disabled>▶</button></div>
@@ -91,7 +138,25 @@ async function addFiles(files){const valid=[...files].filter(f=>f.type.startsWit
 async function removeTrack(id){const it=items.find(x=>x.id===id);if(!it)return;await transact('readwrite',s=>s.delete(id));items=items.filter(x=>x.id!==id);if(currentId===id){audio.pause();audio.removeAttribute('src');audio.load();currentId=null;if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=null;titleEl.textContent='Выбери песню из списка';metaEl.textContent='Твой плейлист';playBtn.disabled=true}render()}
 document.getElementById('addTop').onclick=()=>fileInput.click();document.getElementById('drop').addEventListener('click',e=>{if(e.target!==fileInput)fileInput.click()});fileInput.onchange=()=>{addFiles(fileInput.files);fileInput.value=''};
 const drop=document.getElementById('drop');['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
-playBtn.onclick=()=>{if(audio.paused)audio.play();else audio.pause()};audio.onplay=()=>{playBtn.textContent='Ⅱ';render()};audio.onpause=()=>{playBtn.textContent='▶';render()};audio.onended=()=>{const i=items.findIndex(x=>x.id===currentId);if(i>=0&&i+1<items.length)selectTrack(items[i+1].id)};
+playBtn.onclick=()=>{if(audio.paused)audio.play();else audio.pause()};audio.onplay=()=>{playBtn.textContent='Ⅱ';document.body.classList.add('is-playing');render()};
+audio.onpause=()=>{playBtn.textContent='▶';document.body.classList.remove('is-playing');render()};
+if('mediaSession' in navigator){
+  function updateMediaInfo(){
+    const it=items.find(x=>x.id===currentId);
+    if(!it)return;
+    try{navigator.mediaSession.metadata=new MediaMetadata({title:it.name,artist:'Для Ярославы',album:'Моя музыкальная коллекция'})}catch(e){}
+    navigator.mediaSession.playbackState=audio.paused?'paused':'playing';
+  }
+  audio.addEventListener('play',updateMediaInfo);
+  audio.addEventListener('pause',updateMediaInfo);
+  audio.addEventListener('loadedmetadata',updateMediaInfo);
+  try{
+    navigator.mediaSession.setActionHandler('play',()=>audio.play());
+    navigator.mediaSession.setActionHandler('pause',()=>audio.pause());
+    navigator.mediaSession.setActionHandler('previoustrack',()=>{const i=items.findIndex(x=>x.id===currentId);if(i>0)selectTrack(items[i-1].id)});
+    navigator.mediaSession.setActionHandler('nexttrack',()=>{const i=items.findIndex(x=>x.id===currentId);if(i>=0&&i+1<items.length)selectTrack(items[i+1].id)});
+  }catch(e){}
+}audio.onended=()=>{const i=items.findIndex(x=>x.id===currentId);if(i>=0&&i+1<items.length)selectTrack(items[i+1].id)};
 document.getElementById('clear').onclick=async()=>{if(!items.length)return;if(!confirm('Удалить все треки из этого браузера?'))return;await transact('readwrite',s=>s.clear());items=[];if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=null;currentId=null;audio.pause();audio.removeAttribute('src');audio.load();titleEl.textContent='Выбери песню из списка';metaEl.textContent='Твой плейлист';playBtn.disabled=true;render();say('Список очищен.')};
 (async()=>{try{db=await openDB();items=await all();render();if(items.length)say('Треки из этого браузера загружены.')}catch(e){say('Хранилище браузера недоступно. Можно слушать выбранные файлы до закрытия страницы.')}})();
 
