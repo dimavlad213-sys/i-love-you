@@ -1,216 +1,50 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101018">
-<title>Для Ярославы — музыка</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbe8ee"><title>Ярослава, ты чудо ♡</title>
 <style>
-:root{color-scheme:dark;--bg:#101018;--panel:#191925;--muted:#aaa8bc;--pink:#ff6da9;--violet:#9c8cff;--line:#ffffff16}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% 0%,#3b2147 0,transparent 42%),radial-gradient(ellipse at 100% 25%,#202d50 0,transparent 38%),var(--bg);color:#f8f5ff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-main{width:min(900px,calc(100% - 32px));margin:0 auto;padding:54px 0 60px}.eyebrow{color:var(--pink);letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:800}
-h1{font-size:clamp(36px,8vw,68px);line-height:1.02;margin:12px 0 12px;letter-spacing:-.045em}.sub{color:var(--muted);max-width:570px;margin:0 0 30px}
-.panel{background:#191925dc;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 24px 80px #0005;backdrop-filter:blur(14px)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}.count{color:var(--muted);font-size:13px}
-.menu-trigger{width:46px;height:46px;padding:0;display:grid;place-items:center;border:1px solid #ffffff24;background:#ffffff10;color:#fff;font-size:23px;border-radius:15px;box-shadow:0 8px 25px #0002}
-.menu-trigger:active{transform:scale(.96)}
-.menu-panel{position:fixed;z-index:15;inset:0;background:#080711b8;backdrop-filter:blur(12px);display:flex;justify-content:flex-end}
-.menu-sheet{width:min(370px,88vw);height:100%;padding:calc(25px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(155deg,#282039,#151626 72%);border-left:1px solid #ffffff20;box-shadow:-20px 0 70px #0007;overflow:auto}
-.menu-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.menu-head h2{font-size:22px;margin:0}.menu-close{width:40px;height:40px;padding:0;background:#ffffff12;color:#fff;font-size:20px}
-.menu-action{width:100%;display:flex;align-items:center;gap:13px;text-align:left;margin:9px 0;padding:16px;border-radius:17px;background:#ffffff0c;border:1px solid #ffffff14;color:#fff;font-size:14px}
-.menu-action span:first-child{font-size:22px;width:28px;text-align:center}
-.menu-action small{display:block;color:#aaa5bb;font-size:11px;font-weight:500;margin-top:2px}
-.phrase-card{margin:22px 0;padding:20px;border-radius:20px;background:linear-gradient(135deg,#ff79b51b,#a99aff20);border:1px solid #ffffff17;text-align:center}
-.phrase-card .phrase{font-size:17px;font-weight:700;line-height:1.5;margin:10px 0;color:#ffe1ef}
-.phrase-card small{color:#aaa5bb;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-.menu-logout{margin-top:20px!important;color:#ffc1d4!important;border-color:#ff79b533!important}
-body.menu-open{overflow:hidden}
-@media(max-width:560px){.menu-sheet{padding-left:18px;padding-right:18px}}
-button{border:0;border-radius:999px;background:linear-gradient(120deg,var(--pink),#b18bff);color:#1b1020;font-weight:800;padding:12px 18px;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}.secondary{background:#ffffff12;color:#fff;border:1px solid var(--line);padding:9px 13px}
-.drop{border:1px dashed #a99bc966;border-radius:18px;padding:22px;text-align:center;background:#ffffff05;margin-bottom:20px;transition:.2s}.drop.over{border-color:var(--pink);background:#ff6da911}.drop strong{display:block;margin-bottom:4px}.drop small{color:var(--muted)}.drop input{display:none}
-.now{display:grid;grid-template-columns:58px 1fr auto;gap:14px;align-items:center;padding:16px;background:linear-gradient(110deg,#ff6da91b,#9c8cff16);border:1px solid #ffffff10;border-radius:18px;margin-bottom:18px}.disc{width:58px;height:58px;border-radius:50%;background:conic-gradient(#ff6da9,#9c8cff,#ffb7d3,#ff6da9);display:grid;place-items:center;box-shadow:0 0 28px #ff6da933}.disc:after{content:"";width:13px;height:13px;border-radius:50%;background:#211827;border:3px solid #fff8}.nowtitle{font-weight:750;overflow-wrap:anywhere}.muted{color:var(--muted);font-size:13px}
-audio{width:100%;height:42px;margin:2px 0 20px;accent-color:var(--pink)}
-.listhead{display:flex;justify-content:space-between;align-items:center;margin:10px 0}.listhead h2{font-size:17px;margin:0}.empty{padding:25px 8px;text-align:center;color:var(--muted)}
-.track{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 8px;border-top:1px solid var(--line)}.track.active{background:#ffffff08;border-radius:12px}.num{color:#817d91;font-size:13px;text-align:center}.name{font-weight:650;overflow-wrap:anywhere}.actions{display:flex;gap:7px}.play{padding:8px 13px;min-width:68px}.remove{padding:8px 11px}
-.note{margin-top:18px;color:#9e9bad;font-size:12px}.toast{min-height:20px;color:#ffc0d8;font-size:13px;margin-top:10px}
-@media(max-width:560px){main{padding-top:36px}.panel{padding:15px}.top{align-items:flex-start;flex-direction:column}.now{grid-template-columns:46px 1fr auto}.disc{width:46px;height:46px}.track{grid-template-columns:24px minmax(0,1fr) auto;gap:8px}.actions{gap:4px}.remove{padding:8px}}
-
-/* Password entrance + refined visual layer */
-body{background:radial-gradient(ellipse at 12% 8%,#67345d 0,transparent 34%),radial-gradient(ellipse at 88% 12%,#303e78 0,transparent 36%),linear-gradient(145deg,#0b0a14,#171326 58%,#0d1020)}
-main{padding-top:62px}
-.panel{background:linear-gradient(145deg,#211c31ee,#151625f2);border-color:#ffffff20;box-shadow:0 28px 100px #0008}
-h1{background:linear-gradient(100deg,#fff 15%,#ffb4d2 52%,#b8aaff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.drop{background:linear-gradient(135deg,#ffffff08,#ff8fbe08);border-color:#d4a6d955}
-.track{transition:background .2s,transform .2s}.track:hover{background:#ffffff0b;transform:translateX(2px)}
-#lockScreen{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 20% 15%,#653454 0,transparent 42%),radial-gradient(ellipse at 85% 75%,#283c72 0,transparent 45%),#0b0a14}
-.lock-card{width:min(440px,100%);padding:34px 28px;border:1px solid #ffffff24;border-radius:30px;background:#191727eF;box-shadow:0 30px 100px #0009;text-align:center;backdrop-filter:blur(22px)}
-.lock-heart{font-size:42px;line-height:1.3;color:#ff91bd;text-shadow:0 0 32px #ff6da977}
-.lock-card h2{font-size:27px;letter-spacing:-.04em;margin:8px 0}
-.lock-card p{color:#b9b4c9;margin:0 0 22px;font-size:14px}
-.lock-card input{width:100%;padding:15px 17px;border-radius:15px;border:1px solid #ffffff26;background:#0d0d19;color:#fff;font:inherit;text-align:center;outline:none}
-.lock-card input:focus{border-color:#ff8fbe;box-shadow:0 0 0 3px #ff8fbe22}
-.lock-card button{width:100%;margin-top:13px;padding:14px}
-.lock-error{min-height:22px;margin-top:10px;color:#ff9fbd;font-size:13px}
-.lock-foot{margin-top:18px;color:#8f899f;font-size:11px}
-[hidden]{display:none!important}
-@media(max-width:560px){main{padding-top:34px}.lock-card{padding:29px 21px}}
-
-
-/* Mobile-first player refresh */
-:root{--pink:#ff79b5;--violet:#a99aff}
-html{background:#0c0b15;overscroll-behavior-y:contain}
-body{min-height:100svh;background:
- radial-gradient(ellipse at 12% 0%,#63304e 0,transparent 38%),
- radial-gradient(ellipse at 100% 28%,#26376a 0,transparent 40%),
- linear-gradient(160deg,#0d0b18,#171327 60%,#0c1020);
- padding-bottom:env(safe-area-inset-bottom)}
-main{width:min(760px,100% - 28px);padding:28px 0 calc(34px + env(safe-area-inset-bottom))}
-.eyebrow{font-size:10px;letter-spacing:.22em}
-h1{font-size:clamp(38px,11vw,62px);margin:9px 0}
-.sub{font-size:14px;margin-bottom:22px}
-.panel{padding:clamp(16px,4vw,25px);border-radius:27px;background:linear-gradient(150deg,#211b31f5,#151626f5);box-shadow:0 24px 75px #0008}
-.top{margin-bottom:17px;align-items:center}
-.top strong{font-size:18px}
-#addTop{padding:12px 15px;white-space:nowrap;font-size:13px;box-shadow:0 7px 24px #ff6da933}
-.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:166px;padding:22px 15px;margin-bottom:17px;border:1.5px dashed #dba2cb88;border-radius:22px;background:linear-gradient(145deg,#ff8dbb12,#9c8cff12);cursor:pointer;transition:transform .18s,border-color .18s}
-.drop:active{transform:scale(.985)}
-.upload-icon{width:49px;height:49px;border-radius:17px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,#ff82b7,#aa91ff);color:#211426;box-shadow:0 8px 28px #ff7cb744}
-.drop strong{font-size:15px}.drop small{text-align:center;line-height:1.45;max-width:270px}
-.upload-hint{font-size:11px!important;color:#e2b9d0!important;margin-top:2px}
-.now{grid-template-columns:48px minmax(0,1fr) 42px;gap:12px;padding:13px;border-radius:19px;margin-bottom:10px}
-.disc{width:48px;height:48px;animation:spin 9s linear infinite;animation-play-state:paused}
-body.is-playing .disc{animation-play-state:running}
-@keyframes spin{to{transform:rotate(360deg)}}
-.nowtitle{font-size:14px}.muted{font-size:10px;letter-spacing:.04em}
-#playPause{width:42px;height:42px;padding:0;display:grid;place-items:center;font-size:15px}
-audio{height:40px;margin:2px 0 15px}
-.listhead{margin:14px 2px 7px}.listhead h2{font-size:16px}
-#clear{font-size:11px;padding:8px 11px}
-.track{grid-template-columns:31px minmax(0,1fr) auto;gap:10px;padding:13px 8px;border-radius:15px}
-.track.active{background:linear-gradient(90deg,#ff79b51a,#a99aff12);border:1px solid #ffffff0c}
-.num{font-size:11px}
-.name{font-size:13px;line-height:1.3}
-.actions{gap:6px}
-.play{font-size:11px;padding:9px 12px;min-width:62px}
-.remove{font-size:12px;padding:8px 10px}
-.note{font-size:11px;line-height:1.5;margin:15px 5px 0}
-.count{font-size:11px}
-#lockScreen{padding:18px}
-.lock-card{border-radius:28px;background:linear-gradient(150deg,#241b35f5,#141625f5)}
-@media(min-width:650px){main{padding-top:48px}.drop{min-height:150px}.track{padding:14px 12px}}
-@media(max-width:390px){main{width:calc(100% - 22px)}.top{gap:8px}.top strong{font-size:16px}#addTop{font-size:11px;padding:11px 12px}.track{gap:6px}.actions{gap:4px}.play{min-width:55px;padding:8px 9px}}
-
-</style>
-</head>
-<body>
-<section id="lockScreen" aria-label="Вход по паролю">
-  <form class="lock-card" id="unlockForm">
-    <div class="lock-heart" aria-hidden="true">♡</div>
-    <div class="eyebrow">a private little playlist</div>
-    <h2>Только для тебя</h2>
-    <p>Введи пароль, чтобы открыть музыкальную страницу</p>
-    <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Введи пароль" aria-label="Пароль" required>
-    <button type="submit">Открыть плейлист&nbsp; ✦</button>
-    <div class="lock-error" id="lockError" role="alert"></div>
-    <div class="lock-foot">маленькое место, наполненное музыкой ♡</div>
-  </form>
-</section>
-<div class="menu-panel" id="menuPanel" hidden>
-  <aside class="menu-sheet" role="dialog" aria-modal="true" aria-label="Меню">
-    <div class="menu-head"><h2>Твоё меню ♡</h2><button class="menu-close" id="menuClose" aria-label="Закрыть меню">✕</button></div>
-    <button class="menu-action" id="menuAdd"><span>♫</span><span>Добавить песни<small>Выбрать музыку с устройства</small></span></button>
-    <div class="phrase-card"><small>маленькие слова для тебя</small><div class="phrase" id="sweetPhrase">Ты — моя любимая мелодия.</div><button class="secondary" id="nextPhrase">Ещё фраза ✨</button></div>
-    <button class="menu-action menu-logout" id="logout"><span>↩</span><span>Выйти<small>Вернуться к экрану пароля</small></span></button>
-  </aside>
-</div>
-<main>
-<div class="eyebrow">a little place for songs</div>
-<h1>Для Ярославы <span aria-hidden="true">♡</span></h1>
-<p class="sub">Музыка, которую хочется сохранить. Добавляй свои аудиофайлы и собирай личный плейлист.</p>
-<section class="panel" aria-label="Музыкальный плеер">
-<div class="top"><div><strong>Твоя коллекция</strong><div class="count" id="count">0 треков · сохраняются на устройстве</div></div><button class="menu-trigger" id="menuOpen" aria-label="Открыть меню" aria-expanded="false">☰</button></div>
-<label class="drop" id="drop">
-<span class="upload-icon" aria-hidden="true">＋</span>
-<strong>Добавить музыку</strong>
-<small>Нажми и выбери песни на телефоне<br>Можно добавить сразу несколько файлов</small>
-<small class="upload-hint">MP3 · M4A · WAV · OGG · FLAC</small>
-<input id="files" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" multiple>
-</label>
-<div class="now"><div class="disc"></div><div><div class="muted">СЕЙЧАС ИГРАЕТ</div><div class="nowtitle" id="nowTitle">Выбери песню из списка</div><div class="muted" id="nowMeta">Твой плейлист</div></div><button class="secondary" id="playPause" disabled>▶</button></div>
-<audio id="audio" controls preload="metadata"></audio>
-<div class="listhead"><h2>Треки</h2><button class="secondary" id="clear">Очистить список</button></div>
-<div id="tracks"><div class="empty">Пока пусто. Добавь первую песню ☾</div></div>
-<div class="toast" id="toast" role="status"></div>
-</section>
-<p class="note">Добавленные файлы сохраняются только в этом браузере на этом устройстве. Чтобы песни были доступны всем посетителям сайта, нужны права на их публичное распространение и отдельная загрузка аудиофайлов на хостинг.</p>
+:root{--ink:#654b5c;--pink:#f6a9bf;--rose:#dc789a;--cream:#fffaf4;--lav:#ded5f6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;background:radial-gradient(circle at 8% 4%,#fff 0 7%,transparent 28%),radial-gradient(circle at 92% 20%,#e6ddfb 0,transparent 25%),linear-gradient(150deg,#fff0f2,#fbe9df 55%,#f3eafa);overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0;color:#fff;background:linear-gradient(135deg,#ef9db8,#bd9de8);border-radius:999px;padding:13px 19px;box-shadow:0 8px 20px #bd85a633;transition:transform .18s}button:active{transform:scale(.96)}
+.wrap{width:min(760px,calc(100% - 28px));margin:auto;padding:22px 0 65px}.topline{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.08em;color:#a77b91}.pill{background:#ffffffa8;border:1px solid #fff;padding:8px 12px;border-radius:99px}
+.hero{text-align:center;padding:30px 8px 18px;position:relative}.tiny{font-size:13px;color:#b77d98}.hero h1{font-size:clamp(42px,12vw,78px);line-height:.98;letter-spacing:-.06em;margin:12px 0;color:#c66f91;text-shadow:2px 3px #fff}.hero p{font-size:16px;line-height:1.65;max-width:500px;margin:14px auto;color:#866779}.owl{font-size:76px;display:block;filter:drop-shadow(0 8px 6px #b57a8b22);animation:float 3.5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px) rotate(3deg)}}
+.card{background:#ffffffc9;border:1px solid #fff;border-radius:27px;padding:22px;margin:15px 0;box-shadow:0 14px 38px #b88ba51c;backdrop-filter:blur(8px)}.card h2{font-size:21px;margin:0 0 12px;color:#b96f8e}.center{text-align:center}.compliment{font-size:clamp(20px,5vw,27px);line-height:1.45;min-height:104px;display:grid;place-items:center;text-align:center;color:#94627b;padding:8px}.sub{font-size:13px;color:#ad8b9b}.buttons{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.soft{background:#fff;color:#b06f8d;border:1px solid #f4d8e3;box-shadow:none}.sticker{width:min(100%,330px);max-height:350px;object-fit:cover;border-radius:20px;display:block;margin:12px auto}.sticker-note{font-size:12px;color:#a17e90;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wish{background:#fff8fb;border:1px solid #f6e1e9;border-radius:18px;padding:14px;font-size:14px;line-height:1.5}.wish b{display:block;font-size:20px;margin-bottom:4px}.owlrow{display:flex;justify-content:center;gap:10px;font-size:30px;margin:12px}
+.note{background:linear-gradient(135deg,#fff2f7,#f2edff);border-radius:20px;padding:17px;line-height:1.65;text-align:center}.footer{text-align:center;color:#ad8a9a;font-size:12px;padding:22px 0}.heart{position:fixed;pointer-events:none;z-index:9;animation:rise 2.4s ease-out forwards;font-size:22px}@keyframes rise{to{transform:translateY(-170px) rotate(25deg);opacity:0}}
+@media(max-width:480px){.wrap{padding-top:15px}.hero{padding-top:25px}.card{padding:18px;border-radius:23px}.grid{grid-template-columns:1fr 1fr}.wish{padding:12px;font-size:13px}}
+</style></head>
+<body><main class="wrap">
+<div class="topline"><span>♡ маленькая вселенная Ярославы</span><span class="pill">made with tenderness ✿</span></div>
+<header class="hero"><span class="owl">🦉💗</span><div class="tiny">для самой замечательной Ярославы</div><h1>Ты — чудо ♡</h1><p>Пусть здесь будет чуточку теплее, уютнее и радостнее. Это маленький уголок, где тебе напоминают, какая ты прекрасная.</p><div class="owlrow">🌷 🧸 ✨ 🪽</div><button onclick="sprinkle(event)">Нажми, чтобы получить обнимашку ♡</button></header>
+<section class="card center"><h2>Комплимент специально тебе</h2><div class="compliment" id="compliment">У тебя удивительный талант делать мир вокруг чуточку добрее.</div><div class="buttons"><button id="next">Ещё милоту ✨</button><button class="soft" id="copy">Скопировать ♡</button></div><p class="sub" id="counter">Тут целая коллекция добрых слов</p></section>
+<section class="card"><h2 class="center">Маленькие пожелания 🌸</h2><div class="grid">
+<div class="wish"><b>☀️</b>Пусть утро начинается с хороших новостей и любимой музыки.</div>
+<div class="wish"><b>🍓</b>Пусть рядом будут люди, с которыми можно быть собой.</div>
+<div class="wish"><b>🫧</b>Пусть тревоги становятся тише, а поводов улыбаться — больше.</div>
+<div class="wish"><b>🌙</b>Пусть каждый вечер приносит спокойствие и уют.</div>
+<div class="wish"><b>🧁</b>Пусть сбывается даже то, о чём ты пока боишься мечтать.</div>
+<div class="wish"><b>🦢</b>Пусть в твоей жизни будет много нежности и приятных сюрпризов.</div>
+<div class="wish"><b>🎀</b>Пусть каждый день дарит маленькое «как же хорошо!».</div>
+<div class="wish"><b>💌</b>И пусть ты никогда не забываешь, сколько в тебе хорошего.</div>
+</div></section>
+<section class="card center"><h2>Немного нефорской милоты 🖤</h2><p class="sub">чуть-чуть вайба, много сердечек и ноль поводов грустить</p>
+<img class="sticker" src="https://i.pinimg.com/736x/8f/7b/6b/8f7b6bb2503edee99041f968d6c09ba8.jpg" alt="Милый нефорский стикер" loading="lazy">
+<div class="owlrow">🖤🐈‍⬛🎀🦇💗</div><p class="sticker-note">маленькая порция тёмной эстетики, но с очень добрым сердцем</p></section>
+<section class="card center"><h2>Если день не задался…</h2><div class="note" id="support">Ты не обязана быть идеальной, продуктивной или всегда весёлой. Ты уже достойна заботы, доброты и хорошего отношения — просто потому, что ты есть. ♡</div><div class="buttons" style="margin-top:14px"><button class="soft" id="supportBtn">Мне нужно доброе слово</button></div></section>
+<section class="card center"><h2>Официальный список фактов о Ярославе</h2><div class="grid">
+<div class="wish">💗 Ты достойна любви и уважения.</div><div class="wish">✨ Твоя улыбка — отдельный вид магии.</div><div class="wish">🌷 Тебе можно отдыхать без чувства вины.</div><div class="wish">🧸 Ты важна, даже когда ничего не успеваешь.</div><div class="wish">🪽 У тебя есть право мечтать по-крупному.</div><div class="wish">🍒 Ты намного больше, чем чужое мнение.</div>
+</div></section>
+<footer class="footer">сделано с большим количеством сердечек специально для Ярославы ♡<div style="font-size:25px;margin-top:9px">🦉 💞 🦉</div></footer>
 </main>
 <script>
-const dbName='yaroslava-music-library',storeName='tracks';
-const audio=document.getElementById('audio'),fileInput=document.getElementById('files'),list=document.getElementById('tracks');
-const titleEl=document.getElementById('nowTitle'),metaEl=document.getElementById('nowMeta'),countEl=document.getElementById('count'),playBtn=document.getElementById('playPause'),toast=document.getElementById('toast');
-let db,items=[],currentId=null,currentUrl=null;
-function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(dbName,1);req.onupgradeneeded=()=>req.result.createObjectStore(storeName,{keyPath:'id'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-function transact(mode,fn){return new Promise((resolve,reject)=>{const tx=db.transaction(storeName,mode),s=tx.objectStore(storeName);let result;try{result=fn(s)}catch(e){reject(e);return}tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error)})}
-function all(){return new Promise((resolve,reject)=>{const req=db.transaction(storeName).objectStore(storeName).getAll();req.onsuccess=()=>resolve(req.result.sort((a,b)=>a.added-b.added));req.onerror=()=>reject(req.error)})}
-function say(s){toast.textContent=s;setTimeout(()=>{if(toast.textContent===s)toast.textContent=''},3500)}
-function pretty(n){return n.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ').trim()}
-function render(){countEl.textContent=items.length+' '+(items.length===1?'трек':items.length<5?'трека':'треков');if(!items.length){list.innerHTML='<div class="empty">Пока пусто. Добавь первую песню ☾</div>';return}list.innerHTML='';items.forEach((it,i)=>{const row=document.createElement('div');row.className='track'+(it.id===currentId?' active':'');const num=document.createElement('div');num.className='num';num.textContent=String(i+1).padStart(2,'0');const name=document.createElement('div');name.className='name';name.textContent=it.name;const actions=document.createElement('div');actions.className='actions';const play=document.createElement('button');play.className='play';play.textContent=it.id===currentId&&!audio.paused?'Пауза':'Играть';play.onclick=()=>selectTrack(it.id);const del=document.createElement('button');del.className='secondary remove';del.textContent='✕';del.title='Удалить трек';del.setAttribute('aria-label','Удалить '+it.name);del.onclick=()=>removeTrack(it.id);actions.append(play,del);row.append(num,name,actions);list.append(row)})}
-async function selectTrack(id){const it=items.find(x=>x.id===id);if(!it)return;if(currentId===id&&!audio.paused){audio.pause();return}if(currentUrl)URL.revokeObjectURL(currentUrl);currentId=id;currentUrl=URL.createObjectURL(it.file);audio.src=currentUrl;titleEl.textContent=it.name;metaEl.textContent='Локальный аудиофайл';playBtn.disabled=false;try{await audio.play()}catch(e){say('Нажми ▶ на плеере, чтобы начать воспроизведение.')}render()}
-async function addFiles(files){const valid=[...files].filter(f=>f.type.startsWith('audio/')||/\.(mp3|m4a|wav|ogg|flac|aac)$/i.test(f.name));if(!valid.length){say('Выбери аудиофайлы.');return}for(const f of valid){const it={id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),name:pretty(f.name),file:f,added:Date.now()};await transact('readwrite',s=>s.put(it));items.push(it)}render();say('Добавлено: '+valid.length);if(!currentId)selectTrack(items[0].id)}
-async function removeTrack(id){const it=items.find(x=>x.id===id);if(!it)return;await transact('readwrite',s=>s.delete(id));items=items.filter(x=>x.id!==id);if(currentId===id){audio.pause();audio.removeAttribute('src');audio.load();currentId=null;if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=null;titleEl.textContent='Выбери песню из списка';metaEl.textContent='Твой плейлист';playBtn.disabled=true}render()}
-const menuPanel=document.getElementById('menuPanel');
-const menuOpen=document.getElementById('menuOpen');
-function closeMenu(){menuPanel.hidden=true;document.body.classList.remove('menu-open');menuOpen.setAttribute('aria-expanded','false')}
-menuOpen.onclick=()=>{menuPanel.hidden=false;document.body.classList.add('menu-open');menuOpen.setAttribute('aria-expanded','true')};
-document.getElementById('menuClose').onclick=closeMenu;
-menuPanel.addEventListener('click',e=>{if(e.target===menuPanel)closeMenu()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
-document.getElementById('menuAdd').onclick=()=>{closeMenu();fileInput.click()};
-const phrases=['Ты — моя любимая мелодия.','Пусть каждый день приносит тебе повод улыбнуться.','Ты делаешь обычные моменты особенными.','Пусть эта музыка напоминает о хорошем.','В мире столько песен, а ты — особенная.','Желаю тебе самого тёплого и светлого дня.','Ты заслуживаешь много счастья и нежности.'];
-let phraseIndex=0;
-document.getElementById('nextPhrase').onclick=()=>{phraseIndex=(phraseIndex+1)%phrases.length;document.getElementById('sweetPhrase').textContent=phrases[phraseIndex]};
-document.getElementById('logout').onclick=()=>{closeMenu();sessionStorage.removeItem('yaroslava-unlocked');gate.hidden=false;passwordInput.value='';lockError.textContent='';passwordInput.focus()};
-document.getElementById('drop').addEventListener('click',e=>{if(e.target!==fileInput)fileInput.click()});fileInput.onchange=()=>{addFiles(fileInput.files);fileInput.value=''};
-const drop=document.getElementById('drop');['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
-playBtn.onclick=()=>{if(audio.paused)audio.play();else audio.pause()};audio.onplay=()=>{playBtn.textContent='Ⅱ';document.body.classList.add('is-playing');render()};
-audio.onpause=()=>{playBtn.textContent='▶';document.body.classList.remove('is-playing');render()};
-if('mediaSession' in navigator){
-  function updateMediaInfo(){
-    const it=items.find(x=>x.id===currentId);
-    if(!it)return;
-    try{navigator.mediaSession.metadata=new MediaMetadata({title:it.name,artist:'Для Ярославы',album:'Моя музыкальная коллекция'})}catch(e){}
-    navigator.mediaSession.playbackState=audio.paused?'paused':'playing';
-  }
-  audio.addEventListener('play',updateMediaInfo);
-  audio.addEventListener('pause',updateMediaInfo);
-  audio.addEventListener('loadedmetadata',updateMediaInfo);
-  try{
-    navigator.mediaSession.setActionHandler('play',()=>audio.play());
-    navigator.mediaSession.setActionHandler('pause',()=>audio.pause());
-    navigator.mediaSession.setActionHandler('previoustrack',()=>{const i=items.findIndex(x=>x.id===currentId);if(i>0)selectTrack(items[i-1].id)});
-    navigator.mediaSession.setActionHandler('nexttrack',()=>{const i=items.findIndex(x=>x.id===currentId);if(i>=0&&i+1<items.length)selectTrack(items[i+1].id)});
-  }catch(e){}
-}audio.onended=()=>{const i=items.findIndex(x=>x.id===currentId);if(i>=0&&i+1<items.length)selectTrack(items[i+1].id)};
-document.getElementById('clear').onclick=async()=>{if(!items.length)return;if(!confirm('Удалить все треки из этого браузера?'))return;await transact('readwrite',s=>s.clear());items=[];if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=null;currentId=null;audio.pause();audio.removeAttribute('src');audio.load();titleEl.textContent='Выбери песню из списка';metaEl.textContent='Твой плейлист';playBtn.disabled=true;render();say('Список очищен.')};
-(async()=>{try{db=await openDB();items=await all();render();if(items.length)say('Треки из этого браузера загружены.')}catch(e){say('Хранилище браузера недоступно. Можно слушать выбранные файлы до закрытия страницы.')}})();
-
-const gate=document.getElementById('lockScreen');
-const unlockForm=document.getElementById('unlockForm');
-const passwordInput=document.getElementById('passwordInput');
-const lockError=document.getElementById('lockError');
-unlockForm.addEventListener('submit',e=>{
-  e.preventDefault();
-  if(passwordInput.value==='Люблю только тебя'){
-    gate.hidden=true;
-    sessionStorage.setItem('yaroslava-unlocked','yes');
-    lockError.textContent='';
-  }else{
-    lockError.textContent='Пароль не подошёл. Попробуй ещё раз.';
-    passwordInput.select();
-  }
-});
-if(sessionStorage.getItem('yaroslava-unlocked')==='yes')gate.hidden=true;
-</script>
-</body>
-</html>
+const compliments=[
+'У тебя удивительный талант делать мир вокруг чуточку добрее.','Ты словно тёплый лучик в самый пасмурный день.','В тебе столько очарования, что его хватит на целую галактику.','Твоя улыбка могла бы быть отдельным праздником.','Ты невероятно милая, даже когда сама этого не замечаешь.','С тобой обычные моменты становятся особенными.','У тебя очень красивый внутренний мир.','Ты заслуживаешь самых искренних слов и поступков.','Твоя индивидуальность — это твоя суперсила.','Ты как любимая песня: хочется возвращаться снова и снова.','В тебе есть что-то по-настоящему волшебное.','Ты достойна бережного отношения каждый день.','Твоя доброта — настоящая редкость.','Ты можешь гордиться собой гораздо чаще.','Пусть мир видит в тебе столько прекрасного, сколько в тебе есть.','Ты — маленькое произведение искусства.','У тебя получается быть собой, и это прекрасно.','Ты добавляешь этому миру красок.','Даже твои странности могут быть самой очаровательной частью тебя.','Ты заслуживаешь огромного букета счастья.','Твоё присутствие может сделать чей-то день лучше.','Ты умная, интересная и полная неожиданных чудес.','В тебе сочетаются нежность и сила.','Ты не обязана никому ничего доказывать, чтобы быть замечательной.','Пусть у тебя всегда находится причина беречь себя.','Ты словно клубничное облачко в мире суеты.','Твой смех — это маленькая победа над серостью.','Ты заслуживаешь дружбы, в которой спокойно и тепло.','Ты прекрасна не за что-то, а просто потому что ты — это ты.','Впереди у тебя ещё столько красивых моментов.','Ты — главная героиня своей удивительной истории.','Пусть удача ходит за тобой хвостиком.','Ты можешь быть нежной и сильной одновременно.','У тебя есть право на самые большие мечты.','Ты — редкая и неповторимая, второй такой нет.'
+];
+const supports=['Сделай вдох. Не нужно решать всё сразу. Один маленький шаг — уже достаточно. ♡','Даже самый длинный дождь заканчивается. Пусть сегодня к тебе вернётся немного тепла. 🌷','Ты имеешь право на паузу, отдых и заботу. Пожалуйста, будь к себе помягче. 🧸','Плохой день не делает плохой всю твою жизнь. Завтра может принести что-то хорошее. ✨','Напоминание: ты не обязана нравиться всем. Оставайся собой — этого достаточно. 💗','Пусть рядом окажется кто-то, кто выслушает и поддержит. Ты заслуживаешь этого.'];
+let last=-1,shown=0;const out=document.getElementById('compliment');
+function next(){let n;do{n=Math.floor(Math.random()*compliments.length)}while(n===last);last=n;out.textContent=compliments[n];shown++;document.getElementById('counter').textContent='Добрых слов открыто: '+shown+' ♡'}
+document.getElementById('next').onclick=next;document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);document.getElementById('counter').textContent='Скопировано с любовью ♡'}catch(e){document.getElementById('counter').textContent=out.textContent}};
+document.getElementById('supportBtn').onclick=()=>document.getElementById('support').textContent=supports[Math.floor(Math.random()*supports.length)];
+function sprinkle(e){for(let i=0;i<13;i++){const h=document.createElement('span');h.className='heart';h.textContent=['💗','♡','✨','🌸','🪽'][Math.floor(Math.random()*5)];h.style.left=(e.clientX+(Math.random()-.5)*150)+'px';h.style.top=(e.clientY+(Math.random()-.5)*40)+'px';document.body.append(h);setTimeout(()=>h.remove(),2500)}}
+</script></body></html>
